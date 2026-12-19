@@ -11,9 +11,7 @@
   <meta property="og:url" content="https://a-woods.com/contact.html" />
   <link rel="canonical" href="https://a-woods.com/contact.html" />
   <link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/layout.css" />
   <link rel="stylesheet" href="css/components.css" />
@@ -41,7 +39,7 @@
     </nav>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="page-banner">
       <!-- No background photo yet — solid panel until a real photo is available. -->
       <div class="page-banner__scrim"></div>
@@ -79,29 +77,30 @@
         </div>
 
         <div class="card" style="padding: var(--space-4);">
-          <form id="contact-form" class="form" novalidate>
+          <form id="contact-form" class="form" novalidate aria-describedby="form-intro">
+            <p class="form__note" id="form-intro">All fields are required.</p>
             <div class="form__row form__row--2">
               <div class="field">
                 <label for="name">Full Name</label>
-                <input type="text" id="name" name="name" autocomplete="name" required />
-                <p class="field__error" role="alert"></p>
+                <input type="text" id="name" name="name" autocomplete="name" required aria-required="true" aria-describedby="name-error" />
+                <p class="field__error" id="name-error"></p>
               </div>
               <div class="field">
                 <label for="phone">Phone</label>
-                <input type="tel" id="phone" name="phone" autocomplete="tel" required />
-                <p class="field__error" role="alert"></p>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" required aria-required="true" aria-describedby="phone-error" />
+                <p class="field__error" id="phone-error"></p>
               </div>
             </div>
 
             <div class="field">
               <label for="email">Email</label>
-              <input type="email" id="email" name="email" autocomplete="email" required />
-              <p class="field__error" role="alert"></p>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-required="true" aria-describedby="email-error" />
+              <p class="field__error" id="email-error"></p>
             </div>
 
             <div class="field">
               <label for="project_type">Project Type</label>
-              <select id="project_type" name="project_type" required>
+              <select id="project_type" name="project_type" required aria-required="true" aria-describedby="project_type-error">
                 <option value="" selected disabled>Select a project type</option>
                 <option value="Siding Installation & Repair">Siding Installation &amp; Repair</option>
                 <option value="Commercial Construction">Commercial Construction</option>
@@ -109,18 +108,19 @@
                 <option value="General Contracting">General Contracting</option>
                 <option value="Other / Not Sure">Other / Not Sure</option>
               </select>
-              <p class="field__error" role="alert"></p>
+              <p class="field__error" id="project_type-error"></p>
             </div>
 
             <div class="field">
               <label for="message">Project Details</label>
-              <textarea id="message" name="message" required placeholder="Tell us about your property, timeline, and what you're looking to have done."></textarea>
-              <p class="field__error" role="alert"></p>
+              <textarea id="message" name="message" required aria-required="true" aria-describedby="message-hint message-error"></textarea>
+              <p class="form__note" id="message-hint">Tell us about your property, timeline, and what you're looking to have done.</p>
+              <p class="field__error" id="message-error"></p>
             </div>
 
             <!-- Honeypot — hidden from real visitors; Web3Forms treats a filled
                  "botcheck" field as a spam signal and rejects the submission. -->
-            <div class="field field--honeypot">
+            <div class="field field--honeypot" aria-hidden="true">
               <label for="botcheck">Leave this field empty</label>
               <input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off" />
             </div>
@@ -133,7 +133,9 @@
               <div class="h-captcha" data-captcha="true" data-size="compact"></div>
             </div>
 
-            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            <p class="form-status" id="form-status" role="alert" tabindex="-1"></p>
+
+            <p class="form__legal">We use the details you submit only to respond to your inquiry. See our <a href="privacy.html">Privacy Policy</a>.</p>
 
             <button type="submit" class="btn btn--primary btn--block">Send Message</button>
           </form>
@@ -168,6 +170,7 @@
     <div class="container site-footer__bottom">
       <p>&copy; <span id="year">2026</span> A. Woods. All rights reserved.</p>
       <p>Licensed and Insured</p>
+      <p><a href="privacy.html">Privacy Policy</a></p>
     </div>
   </footer>
 

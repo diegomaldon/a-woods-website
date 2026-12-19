@@ -11,9 +11,7 @@
   <meta property="og:url" content="https://a-woods.com/gallery.html" />
   <link rel="canonical" href="https://a-woods.com/gallery.html" />
   <link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/layout.css" />
   <link rel="stylesheet" href="css/components.css" />
@@ -41,7 +39,7 @@
     </nav>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="page-banner">
       <!-- No background photo yet — solid panel until a real photo is available. -->
       <div class="page-banner__scrim"></div>
@@ -57,8 +55,9 @@
           <p>Use the filters to browse by category, and click any photo for a full-size view.</p>
         </div>
 
-        <div class="gallery-filters" id="gallery-filters" aria-label="Filter gallery by category"></div>
-        <div class="gallery-grid" id="gallery-grid" aria-live="polite"></div>
+        <div class="gallery-filters" id="gallery-filters" role="group" aria-label="Filter gallery by category"></div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+        <p class="visually-hidden" id="gallery-count" role="status" aria-live="polite"></p>
         <p class="gallery-empty" id="gallery-empty" role="status">No projects match that filter yet.</p>
       </div>
     </section>
@@ -114,6 +113,7 @@
     <div class="container site-footer__bottom">
       <p>&copy; <span id="year">2026</span> A. Woods. All rights reserved.</p>
       <p>Licensed and Insured</p>
+      <p><a href="privacy.html">Privacy Policy</a></p>
     </div>
   </footer>
 

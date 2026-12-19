@@ -11,9 +11,7 @@
   <meta property="og:url" content="https://a-woods.com/" />
   <link rel="canonical" href="https://a-woods.com/" />
   <link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/layout.css" />
   <link rel="stylesheet" href="css/components.css" />
@@ -41,7 +39,7 @@
     </nav>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero">
       <!-- No background photo yet — a solid panel reads cleaner than a stretched
            placeholder graphic at wide aspect ratios. Add a real job-site or
@@ -119,7 +117,7 @@
           <h2>A Portfolio Built On-Site, Not On-Screen</h2>
           <p>A sample of recent siding and construction projects.</p>
         </div>
-        <div class="gallery-grid" id="gallery-preview" aria-live="polite"></div>
+        <div class="gallery-grid" id="gallery-preview"></div>
         <p style="margin-top: var(--space-4);"><a class="btn btn--outline-ink" href="gallery.html">View Full Gallery</a></p>
       </div>
     </section>
@@ -160,6 +158,7 @@
     <div class="container site-footer__bottom">
       <p>&copy; <span id="year">2026</span> A. Woods. All rights reserved.</p>
       <p>Licensed and Insured</p>
+      <p><a href="privacy.html">Privacy Policy</a></p>
     </div>
   </footer>
 

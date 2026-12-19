@@ -99,6 +99,9 @@
 
 .site-nav.is-open {
   display: flex;
+  /* Keep every link reachable on short screens (landscape phones, zoom). */
+  max-height: calc(100vh - 90px);
+  overflow-y: auto;
 }
 
 .site-nav__list {
@@ -205,6 +208,11 @@
 .site-footer p,
 .site-footer li {
   font-size: 0.92rem;
+}
+
+.site-footer li a {
+  display: inline-block;
+  padding-block: 0.2rem; /* >= 24px target height (WCAG 2.5.8) */
 }
 
 .site-footer a:hover,

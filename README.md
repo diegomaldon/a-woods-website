@@ -99,9 +99,12 @@ Things to update as this moves from prototype → live site:
 - [ ] **Gallery photo locations** — replace the generic "Columbus Metro
       Area, OH" location on each `data/gallery.json` entry with the actual
       city, once known.
-- [ ] **Placeholder copy** — phone number, email, address, hours, license
-      numbers, and insurance details throughout the site are placeholders
-      (search for "placeholder" — every instance is labeled).
+- [x] **Licensed and Insured** — confirmed by the owner; shown in the
+      homepage hero strip, the "Who We Are" badges, and every page footer.
+      No license numbers or insurance carrier details are published.
+- [ ] **Placeholder copy** — address, hours, and any other details not yet
+      confirmed by the owner (search for "placeholder" — every instance is
+      labeled).
 
 ## Images
 

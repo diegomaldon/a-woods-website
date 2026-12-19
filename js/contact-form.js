@@ -39,6 +39,11 @@
     const wrapper = fieldWrapper(name);
     const errorEl = wrapper.querySelector(".field__error");
     wrapper.classList.toggle("field--invalid", Boolean(message));
+    if (message) {
+      fields[name].setAttribute("aria-invalid", "true");
+    } else {
+      fields[name].removeAttribute("aria-invalid");
+    }
     errorEl.textContent = message;
   }
 
@@ -53,9 +58,12 @@
   });
 
   function validateAll() {
-    return Object.keys(validators)
-      .map(validateField)
-      .every(Boolean);
+    const results = Object.keys(validators).map((name) => [name, validateField(name)]);
+    const firstInvalid = results.find(([, ok]) => !ok);
+    // Move focus to the first problem so keyboard and screen-reader users
+    // land on it (WCAG 3.3.1).
+    if (firstInvalid) fields[firstInvalid[0]].focus();
+    return !firstInvalid;
   }
 
   function setStatus(kind, message) {
@@ -162,7 +170,9 @@
     }
 
     if (!validateAll()) {
+      const first = form.querySelector('[aria-invalid="true"]');
       setStatus("error", "Please fix the highlighted fields and try again.");
+      if (first) first.focus();
       return;
     }
 

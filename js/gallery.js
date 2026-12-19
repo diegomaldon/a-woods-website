@@ -26,7 +26,7 @@
   function previewTileMarkup(item) {
     return `
       <figure class="gallery-item">
-        <a class="gallery-tile" href="gallery.html" aria-label="View full project gallery — ${displayTitle(item)}">
+        <a class="gallery-tile" href="gallery.html" aria-label="${item.categoryLabel}: ${displayTitle(item)} — view full project gallery">
           <img src="${item.image}" alt="${item.alt}" loading="lazy" decoding="async" width="800" height="600" />
           <span class="gallery-tile__caption">${item.categoryLabel}<span>${displayTitle(item)}</span></span>
         </a>
@@ -36,7 +36,7 @@
   function fullTileMarkup(item, index) {
     return `
       <figure class="gallery-item" data-category="${item.category}">
-        <button type="button" class="gallery-tile" data-index="${index}" aria-haspopup="dialog" aria-label="Open full-size photo: ${displayTitle(item)}">
+        <button type="button" class="gallery-tile" data-index="${index}" aria-haspopup="dialog" aria-label="${item.categoryLabel}: ${displayTitle(item)} — open full-size photo">
           <img src="${item.image}" alt="${item.alt}" loading="lazy" decoding="async" width="800" height="600" />
           <span class="gallery-tile__caption">${item.categoryLabel}<span>${displayTitle(item)}</span></span>
         </button>
@@ -70,6 +70,7 @@
     const grid = document.getElementById("gallery-grid");
     const filterBar = document.getElementById("gallery-filters");
     const emptyState = document.getElementById("gallery-empty");
+    const countEl = document.getElementById("gallery-count");
     if (!grid || !filterBar) return;
 
     const data = await fetchGalleryData();
@@ -112,6 +113,7 @@
         if (match) anyVisible = true;
       });
       if (emptyState) emptyState.classList.toggle("is-visible", !anyVisible);
+      if (countEl) countEl.textContent = `Showing ${visible.length} of ${data.length} projects.`;
     }
 
     filterBar.addEventListener("click", (event) => {
@@ -140,6 +142,23 @@
     let currentIndex = 0;
     let lastFocused = null;
 
+    // Everything behind the dialog is made inert while it's open, so focus and
+    // screen-reader browsing can't leave it (aria-modal alone is unevenly supported).
+    const background = Array.from(document.body.children).filter(
+      (el) => el !== lightbox && !el.matches("script")
+    );
+    function setBackgroundInert(on) {
+      background.forEach((el) => {
+        if (on) el.setAttribute("inert", "");
+        else el.removeAttribute("inert");
+      });
+    }
+
+    const liveEl = document.createElement("p");
+    liveEl.className = "visually-hidden";
+    liveEl.setAttribute("role", "status");
+    lightbox.appendChild(liveEl);
+
     function render() {
       const item = currentList[currentIndex];
       if (!item) return;
@@ -147,20 +166,24 @@
       imgEl.alt = item.alt;
       titleEl.textContent = displayTitle(item);
       metaEl.textContent = `${item.categoryLabel} · ${item.location}`;
+      liveEl.textContent = `Photo ${currentIndex + 1} of ${currentList.length}: ${displayTitle(item)}. ${item.alt}`;
     }
 
     function openAt(list, index) {
       currentList = list;
       currentIndex = index;
       render();
-      lightbox.classList.add("is-open");
       lastFocused = document.activeElement;
+      lightbox.classList.add("is-open");
+      setBackgroundInert(true);
       closeBtn.focus();
       document.addEventListener("keydown", onKeydown);
     }
 
     function close() {
       lightbox.classList.remove("is-open");
+      setBackgroundInert(false);
+      liveEl.textContent = "";
       document.removeEventListener("keydown", onKeydown);
       if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
     }

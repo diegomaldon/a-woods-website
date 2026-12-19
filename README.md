@@ -141,6 +141,7 @@ gallery.html         Our Work — filterable grid + lightbox
 services.html        Services
 about.html           About
 contact.html         Contact — form
+fonts/               Self-hosted Archivo + Inter (woff2, OFL licenses included) — no Google Fonts
 css/                 base.css (tokens/reset), layout.css (header/footer/grid),
                       components.css (buttons, cards, gallery, lightbox, form)
 js/
@@ -155,3 +156,17 @@ images/               Placeholder SVGs (see above)
 All paths are relative — no hardcoded GitHub-specific or localhost URLs
 anywhere in the markup, so hosting on GitHub Pages now and moving to the
 client's own domain later requires no path changes.
+
+## Accessibility & privacy
+
+- **Target:** WCAG 2.2 AA. All pages scan clean in axe-core (desktop + 375px).
+  Re-check after any visual change — button/focus/border colors are tuned to
+  contrast minimums (`--accent-dark`, `--focus-ring-light`, `--field-border`).
+- **No third-party requests** except on `contact.html`, which loads
+  Web3Forms' script (hCaptcha) on page view. Replacing/deferring hCaptcha
+  (e.g. Cloudflare Turnstile, since the site is on Cloudflare) is an open item.
+- **No cookies, analytics, or embeds.** The only browser storage is the
+  `aw_contact_submissions` rate-limit timestamps in `localStorage`. If any
+  tracker, embed, or new form is added, update `privacy.html` first.
+- Emails sent to visitors must include the business name, a physical address,
+  and an opt-out if they are promotional (CAN-SPAM).

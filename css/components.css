@@ -24,15 +24,15 @@
 }
 
 .btn--primary {
-  background: var(--accent);
+  background: var(--accent-dark);
   color: var(--text-on-ink);
-  border-color: var(--accent);
+  border-color: var(--accent-dark);
 }
 
 .btn--primary:hover,
 .btn--primary:focus-visible {
-  background: var(--accent-dark);
-  border-color: var(--accent-dark);
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
 }
 
 .btn--outline {
@@ -233,7 +233,7 @@
 }
 
 .filter-btn {
-  border: 1px solid var(--line);
+  border: 1px solid var(--field-border);
   background: transparent;
   color: var(--text-muted);
   padding: 0.55rem 1.1rem;
@@ -417,8 +417,9 @@
 }
 
 .lightbox__close {
-  top: -50px;
-  right: 0;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
 }
 
 .lightbox__nav--prev {
@@ -431,11 +432,6 @@
   right: 8px;
   top: 50%;
   transform: translateY(-50%);
-}
-
-@media (min-width: 700px) {
-  .lightbox__nav--prev { left: -60px; }
-  .lightbox__nav--next { right: -60px; }
 }
 
 /* ---- Forms ---- */
@@ -488,7 +484,7 @@
 .field textarea {
   width: 100%;
   min-width: 0;
-  border: 1px solid var(--line);
+  border: 1px solid var(--field-border);
   background: var(--paper);
   padding: 0.75rem 0.9rem;
   font-size: 1rem;
@@ -512,6 +508,16 @@
   font-size: 0.82rem;
   color: var(--accent-dark);
   min-height: 1.1em;
+}
+
+.form__note {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.form__legal {
+  font-size: 0.85rem;
+  color: var(--text-muted);
 }
 
 .field--invalid input,
@@ -573,4 +579,26 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
+}
+
+/* ---- Long-form text pages (privacy policy) ---- */
+.prose h2 {
+  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+  margin-top: var(--space-5);
+  margin-bottom: var(--space-1);
+}
+
+.prose h2:first-child {
+  margin-top: 0;
+}
+
+.prose p,
+.prose li {
+  margin-top: var(--space-1);
+}
+
+.prose__list {
+  list-style: disc;
+  padding-left: 1.4rem;
+  max-width: 62ch;
 }
